@@ -12,7 +12,7 @@ This is a team course project for DATA 4401 at Cal Poly; the work is shared team
 * **Client A — Booze 'R' Us:** A retail liquor store chain seeking sales projections for the coming year and data-driven guidance on sales tactics and potential expansion into other states.
 * **Client B — Drinking Excess Alcohol is Dangerous (DEAD):** A nonprofit organization focused on safer alcohol culture in Iowa, looking to understand the socioeconomic and regional factors that drive higher or lower alcohol purchases.
 
-Key components of the workflow include data cleaning and aggregation, feature engineering with an external data source, custom train/test splits and cross-validation (no black-box model selection), ethical evaluation, and client-specific reporting.
+Key components of the workflow include data cleaning and aggregation, feature engineering with external demographic and socioeconomic datasets, time-series validation for forecasting (Client A) and inferential model selection with robust standard errors (Client B), ethical evaluation, and client-specific reporting.
 
 ## Data Sources
 
@@ -33,22 +33,26 @@ Key components of the workflow include data cleaning and aggregation, feature en
 
 ## Data Preparation & Feature Engineering
 
-Each client uses a tailored observational unit and feature set prepared in separate Google Colab notebooks:
+Each client uses a tailored observational unit and feature set originally prepared in separate Google Colab notebooks (which can also be run in any standard Jupyter environment such as VS Code or JupyterLab):
 
 * **Client A — Booze 'R' Us (`booze_store_month_category.csv`):**
   * **Observational Unit:** `Store × Month × Liquor Category` (2018–2025).
   * **Target Variable:** Next month's sales dollars (`Target`, shifted `-1` month within each store-category series).
   * **Engineered Features:** `average_bottle_price`, `quarter`, `Sales_Return` (MoM % growth), lagged sales (`Lag1`, `Lag2`, `Lag3`), momentum windows (`Momentum_3`, `Momentum_6`), and 3-month rolling statistics (`Rolling_Mean_3`, `Rolling_Std_3`), plus county population and college features.
 * **Client B — DEAD (`dead_county_month.csv`):**
-  * **Observational Unit:** `County × Month` across all 99 Iowa counties and 96 months (**9,504** rows; 6 missing county-months in Adams and Fremont counties imputed as `0` sales and `0` active stores).
-  * **Target Variable:** Monthly alcohol volume sold (`total_liters_sold` and normalized `liters_per_1000_residents`).
-  * **Engineered Features:** `average_price_per_liter`, `active_liquor_store_count`, `stores_per_1000_residents`, `college_enrollment_per_1000`, `population_growth_rate`, `unemployment_rate`, `poverty_rate`, age distribution shares, and `median_household_income`.
+  * **Observational Unit:** County × Month across Iowa counties from 2018–2025 (99 counties / 9,504 rows prepared in the notebook; the final modeling dataset dropped O'Brien County due to missing urban/rural classification and 6 county-months missing average price, leaving **98 counties and 9,402 observations**).
+  * **Target Variable:** Natural log of monthly alcohol volume purchased per 1,000 county residents (`log(liters_per_1000_residents)`).
+  * **Key Features & Transformations:** `average_price_per_liter`, store availability (active stores per 1,000 residents), `college_count`, `population_growth_rate`, `unemployment_rate`, `poverty_rate`, age distribution shares (`<18`, `18–24`, `25–34`), `median_household_income` (scaled by $10,000), urban/rural classification, and categorical month and year indicators.
 
 ## Modeling & Evaluation
 
-* **Models:** Linear regression variants tailored separately to each client's observational unit and target variable (e.g., Ridge and Lasso time-series demand forecasting for Client A; county-level OLS regression for Client B).
-* **Validation:** Custom train/test splits, cross-validation folds, and model selection iterations implemented from scratch (no black-box selection), evaluated with standard regression metrics (e.g., RMSE, R²).
-* **Ethics:** Each client report addresses data limitations (using state-to-retailer sales as a proxy for individual consumption), missing-data handling (dropping less than 0.1% missing county/category rows vs. zero-imputing inactive county-months), and ethical recommendations.
+* **Models:**
+  * **Client A — Booze 'R' Us:** Regularized linear regression models (Ridge and Lasso) for next-month store-category demand forecasting.
+  * **Client B — DEAD:** Multiple linear regression (OLS) with a log-transformed outcome to evaluate county-level associations with recorded liquor volume.
+* **Validation & Model Selection:**
+  * **Client A:** Uses a chronological time-series split to prevent data leakage (trained on January 2018–December 2024; evaluated on January–November 2025), comparing models with RMSE, MAE, and R² (~0.76).
+  * **Client B:** Uses inferential model selection (comparing Adjusted R², AIC, and BIC across specifications), GVIF multicollinearity checks, residual diagnostics, and county-clustered robust standard errors to account for repeated monthly observations within counties.
+* **Ethics:** Each client report addresses data limitations (using state-to-retailer sales as a proxy for individual consumption and treating findings as associational rather than causal), missing-data handling, and responsible outreach/marketing recommendations.
 
 ## Final Reports
 * [Client A Final Report — Booze 'R' Us](https://docs.google.com/document/d/1fcmDqZObh7TkgIEKa-M7ppurMn7HfE6rpSP4fGyGz-A/edit?usp=sharing)
@@ -63,3 +67,17 @@ Each client uses a tailored observational unit and feature set prepared in separ
 
 ```bash
 pip install pandas numpy scikit-learn matplotlib seaborn statsmodels
+```
+
+## Running the Project
+
+1. Clone or download this repository and install the required packages listed in **Requirements** (for example, inside a Python virtual environment or Conda environment).
+2. Download the primary Iowa Liquor Sales dataset and the external demographic, economic, and college datasets referenced in the final reports.
+3. Open the notebooks in your preferred notebook environment and update the file paths to point to your downloaded CSV files. They were originally created in Google Colab, but can be run locally in VS Code, JupyterLab, or any standard Jupyter environment.
+4. Run the cells from top to bottom to reproduce the cleaned datasets (`booze_store_month_category.csv` and `dead_county_month.csv`), along with **Client A's** model results and evaluation plots. *(Client B's OLS modeling and evaluation plots were completed separately in R and will be added to this repository later.)*
+
+## Repository Contents
+
+* `README.md` — Project overview, data sources, methodology, and links to final reports and presentation slides.
+* `DATA_4401_Project_1_Data_Preparation_CLIENT_A.ipynb` — Data cleaning, feature engineering, aggregation, Ridge/Lasso modeling, and evaluation plots for Booze 'R' Us (`booze_store_month_category.csv`).
+* `DATA_4401_Project_1_Data_Preparation_CLIENT_B.ipynb` — County-month aggregation and external dataset merging pipeline for DEAD (`dead_county_month.csv`). *(Client B modeling and evaluation scripts in R are pending upload.)*
