@@ -7,7 +7,7 @@
 
 ## Project Overview
 
-This project analyzes historical liquor sales from the **State of Iowa** to deliver tailored, linear-regression-based insights for two distinct clients:
+This is a team course project for DATA 4401 at Cal Poly; the work is shared team work, not claimed as a solo implementation. This project analyzes historical liquor sales from the **State of Iowa** to deliver tailored, linear-regression-based insights for two distinct clients:
 
 * **Client A — Booze 'R' Us:** A retail liquor store chain seeking sales projections for the coming year and data-driven guidance on sales tactics and potential expansion into other states.
 * **Client B — Drinking Excess Alcohol is Dangerous (DEAD):** A nonprofit organization focused on safer alcohol culture in Iowa, looking to understand the socioeconomic and regional factors that drive higher or lower alcohol purchases.
