@@ -51,8 +51,8 @@ Each client uses a tailored observational unit and feature set prepared in separ
 * **Ethics:** Each client report addresses data limitations (using state-to-retailer sales as a proxy for individual consumption), missing-data handling (dropping less than 0.1% missing county/category rows vs. zero-imputing inactive county-months), and ethical recommendations.
 
 ## Final Reports
-* [Client A Final Report — Booze 'R' Us](https://docs.google.com/document/d/1fcmDqZObh7TkgIEKa-M7ppurMn7HfE6rpSP4fGyGz-A/edit?tab=t.0)
-* [Client B Final Report — DEAD](https://docs.google.com/document/d/1nmK2eTHU9Fh-IxCd1FJpcUYbKPKJKvA0cmP5upKaj6A/edit?tab=t.0)
+* [Client A Final Report — Booze 'R' Us](https://docs.google.com/document/d/1fcmDqZObh7TkgIEKa-M7ppurMn7HfE6rpSP4fGyGz-A/edit?usp=sharing)
+* [Client B Final Report — DEAD](https://docs.google.com/document/d/1nmK2eTHU9Fh-IxCd1FJpcUYbKPKJKvA0cmP5upKaj6A/edit?usp=sharing)
 
 ## Presentation Slides
 * [Client A Presentation Slides — Booze 'R' Us](https://canva.link/elarv6xhcs5wtj8)
